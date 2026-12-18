@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="零基础学语言：英语以 8 个月 240 天计划冲刺大学英语四级（含轻量/正式模式、四级水平百分比、测试中心、间隔滚动复习），日语和韩语从字母发音学起。" />
+    <meta name="description" content="零基础学语言：英语先补生活基础单词，再以 8 个月 240 天计划冲刺大学英语四级（含听写练习、轻量/正式模式、四级水平百分比、测试中心、间隔滚动复习），日语和韩语从字母发音学起。" />
     <link rel="icon" href="data:," />
     <title>学语言公开版</title>
     <style>
@@ -285,6 +285,27 @@ textarea.writing{margin-top:.5rem;width:100%;border:2px solid var(--border);bord
 .flex-between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
 .row-start{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
 .mt{margin-top:1rem}.mt-s{margin-top:.5rem}
+.life-stats{display:grid;gap:.75rem;margin-bottom:1rem}
+@media(min-width:640px){.life-stats{grid-template-columns:repeat(3,1fr)}}
+.life-stat{background:var(--surface);border-radius:1rem;padding:1rem;box-shadow:0 1px 2px rgba(30,58,95,.06);text-align:center}
+.life-stat .v{font-size:1.875rem;font-weight:800;color:#2563eb;line-height:1.2}
+.life-stat .k{margin-top:.25rem;font-size:.875rem;color:var(--dim)}
+.dict-source{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.dict-stage{text-align:center;padding:.5rem 0 0}
+.dict-play{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;background:#2563eb;color:#fff;padding:1rem 1.75rem;font-size:1.25rem;font-weight:800;box-shadow:0 8px 20px -10px #2563eb}
+.dict-play svg{width:28px;height:28px}
+.dict-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.75rem}
+.dict-input-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.dict-input-row input{flex:1 1 14rem;min-width:0;border:2px solid var(--border);border-radius:999px;background:var(--bg);padding:.8rem 1.25rem;font-size:1.375rem;font-weight:700;letter-spacing:.02em;min-height:3.5rem;text-align:center}
+.dict-input-row input:focus{outline:3px solid color-mix(in srgb,#2563eb 35%,transparent);border-color:#2563eb}
+.dict-hint{margin-top:1rem;border-radius:1rem;padding:.85rem 1rem;background:color-mix(in srgb,#2563eb 12%,var(--surface));font-size:1.125rem;line-height:1.6}
+.dict-feedback{margin-top:1rem;border-radius:1rem;padding:1rem;text-align:left;line-height:1.65}
+.dict-feedback.good{background:color-mix(in srgb,var(--good) 13%,var(--surface))}
+.dict-feedback.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.dict-feedback .answer-word{font-size:2rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.wrong-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.75rem}
+.wrong-chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;background:color-mix(in srgb,var(--bad) 12%,var(--surface));padding:.45rem .9rem;font-weight:700}
+.action-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 
     </style>
   </head>
@@ -307,18 +328,170 @@ const CET_VOCAB_TARGET = 4500;
 const CET_TOTAL_DAYS = 240;
 const SRS_INTERVALS = [0, 1, 3, 7, 15, 30];
 const NO_PAUSE = "9999-01-01";
+/* ---------- 生活基础单词（先补日常，再冲四级） ---------- */
+const LIFE_CATEGORIES = [
+  ["food", "吃喝日常"], ["dorm", "宿舍与家里"], ["travel", "出行交通"], ["shopping", "购物花钱"],
+  ["campus", "校园学习"], ["health", "身体健康"], ["time", "时间天气"], ["actions", "常用动作与感受"],
+];
+const LIFE_WORD_GROUPS = [
+["food", [
+["water","/ˈwɔːtər/","n.","水","I drink water every morning.","我每天早上喝水。"],
+["rice","/raɪs/","n.","米饭；大米","I eat rice for lunch.","我午饭吃米饭。"],
+["noodles","/ˈnuːdlz/","n.","面条","These noodles are hot.","这些面条很烫。"],
+["bread","/bred/","n.","面包","She buys bread every day.","她每天买面包。"],
+["egg","/eɡ/","n.","鸡蛋","I have an egg for breakfast.","我早餐吃一个鸡蛋。"],
+["milk","/mɪlk/","n.","牛奶","The milk is in the fridge.","牛奶在冰箱里。"],
+["coffee","/ˈkɔːfi/","n.","咖啡","Do you want some coffee?","你想喝点咖啡吗？"],
+["fruit","/fruːt/","n.","水果","Fruit is good for you.","水果对你有好处。"],
+["apple","/ˈæpl/","n.","苹果","This apple is sweet.","这个苹果很甜。"],
+["chicken","/ˈtʃɪkɪn/","n.","鸡肉；鸡","We had chicken for dinner.","我们晚饭吃了鸡肉。"],
+["soup","/suːp/","n.","汤","The soup tastes good.","这汤味道不错。"],
+["hungry","/ˈhʌŋɡri/","adj.","饿的","I am hungry now.","我现在饿了。"],
+["thirsty","/ˈθɜːrsti/","adj.","渴的","He is thirsty after running.","他跑完步后很渴。"],
+["delicious","/dɪˈlɪʃəs/","adj.","美味的","This cake is delicious.","这个蛋糕很好吃。"],
+["breakfast","/ˈbrekfəst/","n.","早餐","Breakfast is at seven.","早餐在七点。"],
+["dinner","/ˈdɪnər/","n.","晚餐；正餐","Dinner is ready.","晚饭做好了。"]]],
+["dorm", [
+["room","/ruːm/","n.","房间","My room is small but clean.","我的房间小但干净。"],
+["bed","/bed/","n.","床","I go to bed at eleven.","我十一点上床睡觉。"],
+["pillow","/ˈpɪloʊ/","n.","枕头","This pillow is soft.","这个枕头很软。"],
+["blanket","/ˈblæŋkɪt/","n.","毯子；被子","I need a warm blanket.","我需要一条暖和的毯子。"],
+["desk","/desk/","n.","书桌；课桌","My books are on the desk.","我的书在书桌上。"],
+["chair","/tʃer/","n.","椅子","Please take a chair.","请坐这把椅子。"],
+["door","/dɔːr/","n.","门","Please close the door.","请把门关上。"],
+["window","/ˈwɪndoʊ/","n.","窗户","Open the window, please.","请打开窗户。"],
+["key","/kiː/","n.","钥匙","I lost my key.","我把钥匙弄丢了。"],
+["towel","/ˈtaʊəl/","n.","毛巾","Hang the towel here.","把毛巾挂在这里。"],
+["toothbrush","/ˈtuːθbrʌʃ/","n.","牙刷","I need a new toothbrush.","我需要一把新牙刷。"],
+["soap","/soʊp/","n.","肥皂","Wash your hands with soap.","用肥皂洗手。"],
+["shower","/ˈʃaʊər/","n./v.","淋浴；洗澡","I take a shower at night.","我晚上洗澡。"],
+["laundry","/ˈlɔːndri/","n.","要洗的衣服；洗衣","I do laundry on Sunday.","我周日洗衣服。"],
+["clothes","/kloʊðz/","n.","衣服","These clothes are clean.","这些衣服是干净的。"],
+["bathroom","/ˈbæθruːm/","n.","卫生间；浴室","The bathroom is over there.","卫生间在那边。"]]],
+["travel", [
+["bus","/bʌs/","n.","公交车","I take the bus to school.","我坐公交去学校。"],
+["subway","/ˈsʌbweɪ/","n.","地铁","The subway is fast.","地铁很快。"],
+["taxi","/ˈtæksi/","n.","出租车","Let's take a taxi.","我们打车吧。"],
+["bike","/baɪk/","n.","自行车","She rides a bike to class.","她骑自行车去上课。"],
+["road","/roʊd/","n.","道路","This road is busy.","这条路很繁忙。"],
+["street","/striːt/","n.","街道","Our school is on this street.","我们学校在这条街上。"],
+["station","/ˈsteɪʃn/","n.","车站","The station is near here.","车站就在附近。"],
+["ticket","/ˈtɪkɪt/","n.","票","I bought a train ticket.","我买了一张火车票。"],
+["map","/mæp/","n.","地图","Look at the map.","看一下地图。"],
+["left","/left/","n./adj.","左边；左边的","Turn left at the corner.","在拐角处左转。"],
+["right","/raɪt/","n./adj.","右边；正确的","The shop is on your right.","商店在你右边。"],
+["near","/nɪr/","prep./adj.","在附近；近的","The library is near my dorm.","图书馆离我宿舍很近。"],
+["far","/fɑːr/","adj./adv.","远的；远","Is it far from here?","离这里远吗？"],
+["arrive","/əˈraɪv/","v.","到达","We arrive at nine.","我们九点到达。"],
+["leave","/liːv/","v.","离开；出发","I leave home at eight.","我八点离开家。"],
+["walk","/wɔːk/","v.","走路；散步","I walk to school every day.","我每天走路去学校。"]]],
+["shopping", [
+["money","/ˈmʌni/","n.","钱","I need some money.","我需要一些钱。"],
+["price","/praɪs/","n.","价格","What is the price?","价格是多少？"],
+["cheap","/tʃiːp/","adj.","便宜的","This shirt is cheap.","这件衬衫很便宜。"],
+["expensive","/ɪkˈspensɪv/","adj.","贵的","That phone is expensive.","那部手机很贵。"],
+["buy","/baɪ/","v.","买","I want to buy a notebook.","我想买一个笔记本。"],
+["sell","/sel/","v.","卖","They sell fruit here.","他们在这里卖水果。"],
+["shop","/ʃɑːp/","n./v.","商店；购物","The shop closes at ten.","商店十点关门。"],
+["store","/stɔːr/","n.","商店；店铺","There is a store downstairs.","楼下有一家商店。"],
+["market","/ˈmɑːrkɪt/","n.","市场","We buy vegetables at the market.","我们在市场买蔬菜。"],
+["cash","/kæʃ/","n.","现金","Do you pay in cash?","你用现金支付吗？"],
+["card","/kɑːrd/","n.","卡；卡片","I pay by card.","我刷卡支付。"],
+["discount","/ˈdɪskaʊnt/","n.","折扣","Students get a discount.","学生可以打折。"],
+["size","/saɪz/","n.","尺码；大小","What size do you wear?","你穿什么尺码？"],
+["color","/ˈkʌlɚ/","n.","颜色","I like this color.","我喜欢这个颜色。"],
+["bag","/bæɡ/","n.","包；袋子","My bag is heavy.","我的包很重。"],
+["pay","/peɪ/","v.","支付；付钱","Please pay here.","请在这里付款。"]]],
+["campus", [
+["teacher","/ˈtiːtʃər/","n.","老师","Our teacher is kind.","我们的老师很亲切。"],
+["student","/ˈstuːdnt/","n.","学生","I am a college student.","我是一名大学生。"],
+["homework","/ˈhoʊmwɜːrk/","n.","作业","I finished my homework.","我做完作业了。"],
+["exam","/ɪɡˈzæm/","n.","考试","The exam is next week.","考试在下周。"],
+["book","/bʊk/","n.","书","This book is easy to read.","这本书很容易读。"],
+["notebook","/ˈnoʊtbʊk/","n.","笔记本","Write it in your notebook.","把它写在笔记本上。"],
+["pen","/pen/","n.","钢笔；笔","Can I use your pen?","我能用一下你的笔吗？"],
+["dictionary","/ˈdɪkʃəneri/","n.","词典","Look it up in the dictionary.","查一下词典。"],
+["question","/ˈkwestʃən/","n.","问题","I have a question.","我有一个问题。"],
+["answer","/ˈænsər/","n./v.","答案；回答","Please answer the question.","请回答这个问题。"],
+["lesson","/ˈlesn/","n.","课程；一节课","Today's lesson is useful.","今天的课很有用。"],
+["library","/ˈlaɪbreri/","n.","图书馆","I study in the library.","我在图书馆学习。"],
+["study","/ˈstʌdi/","v.","学习","I study English every day.","我每天学英语。"],
+["read","/riːd/","v.","读；阅读","Read the sentence aloud.","把这个句子读出声。"],
+["write","/raɪt/","v.","写","Write your name here.","在这里写你的名字。"],
+["listen","/ˈlɪsn/","v.","听","Listen and repeat.","听并跟读。"]]],
+["health", [
+["head","/hed/","n.","头","My head hurts.","我头疼。"],
+["eye","/aɪ/","n.","眼睛","Rest your eyes often.","经常让眼睛休息。"],
+["ear","/ɪr/","n.","耳朵","Listen with both ears.","用双耳听。"],
+["mouth","/maʊθ/","n.","嘴","Open your mouth, please.","请张开嘴。"],
+["hand","/hænd/","n.","手","Wash your hands first.","先洗手。"],
+["stomach","/ˈstʌmək/","n.","胃；肚子","My stomach hurts.","我肚子疼。"],
+["tooth","/tuːθ/","n.","牙齿","Brush your teeth twice a day.","每天刷两次牙。"],
+["hair","/her/","n.","头发","Her hair is long.","她的头发很长。"],
+["sick","/sɪk/","adj.","生病的；不舒服的","I feel sick today.","我今天不舒服。"],
+["tired","/ˈtaɪərd/","adj.","累的","I am tired after class.","下课后我很累。"],
+["pain","/peɪn/","n.","疼痛","The pain is getting better.","疼痛在好转。"],
+["medicine","/ˈmedɪsn/","n.","药","Take this medicine after meals.","饭后吃这个药。"],
+["doctor","/ˈdɑːktər/","n.","医生","You should see a doctor.","你应该去看医生。"],
+["hospital","/ˈhɑːspɪtl/","n.","医院","The hospital is near the school.","医院在学校附近。"],
+["sleep","/sliːp/","v./n.","睡觉；睡眠","I sleep eight hours a night.","我每晚睡八小时。"],
+["exercise","/ˈeksərsaɪz/","n./v.","锻炼；练习","Exercise keeps you healthy.","锻炼让你保持健康。"]]],
+["time", [
+["today","/təˈdeɪ/","n./adv.","今天","Today is a good day.","今天是个好日子。"],
+["tomorrow","/təˈmɑːroʊ/","n./adv.","明天","See you tomorrow.","明天见。"],
+["yesterday","/ˈjestərdeɪ/","n./adv.","昨天","It rained yesterday.","昨天下雨了。"],
+["morning","/ˈmɔːrnɪŋ/","n.","早上；上午","Good morning, everyone.","大家早上好。"],
+["evening","/ˈiːvnɪŋ/","n.","晚上；傍晚","I study in the evening.","我晚上学习。"],
+["night","/naɪt/","n.","夜晚","Good night and sleep well.","晚安，睡个好觉。"],
+["week","/wiːk/","n.","周；星期","We have classes this week.","我们这周有课。"],
+["month","/mʌnθ/","n.","月；月份","I read one book a month.","我一个月读一本书。"],
+["weather","/ˈweðər/","n.","天气","The weather is nice today.","今天天气不错。"],
+["sunny","/ˈsʌni/","adj.","晴朗的","It is sunny outside.","外面阳光明媚。"],
+["rainy","/ˈreɪni/","adj.","下雨的","Take an umbrella on rainy days.","雨天带把伞。"],
+["cloudy","/ˈklaʊdi/","adj.","多云的；阴天的","It is cloudy this afternoon.","今天下午多云。"],
+["cold","/koʊld/","adj.","冷的","It is cold in winter.","冬天很冷。"],
+["hot","/hɑːt/","adj.","热的；烫的","The tea is hot.","茶很烫。"],
+["warm","/wɔːrm/","adj.","温暖的","Spring is warm and nice.","春天温暖宜人。"],
+["wind","/wɪnd/","n.","风","The wind is strong today.","今天风很大。"]]],
+["actions", [
+["open","/ˈoʊpən/","v.","打开","Open your book, please.","请打开你的书。"],
+["close","/kloʊz/","v.","关闭","Close the window, please.","请关上窗户。"],
+["sit","/sɪt/","v.","坐","Sit down, please.","请坐下。"],
+["stand","/stænd/","v.","站立","Please stand here.","请站在这里。"],
+["wait","/weɪt/","v.","等待","Wait for me, please.","请等我一下。"],
+["help","/help/","v./n.","帮助","Can you help me?","你能帮我吗？"],
+["need","/niːd/","v.","需要","I need more time.","我需要更多时间。"],
+["want","/wɑːnt/","v.","想要","I want to learn English well.","我想学好英语。"],
+["like","/laɪk/","v.","喜欢","I like listening to music.","我喜欢听音乐。"],
+["happy","/ˈhæpi/","adj.","开心的","I am happy to see you.","见到你很开心。"],
+["sad","/sæd/","adj.","难过的","Don't be sad.","别难过。"],
+["busy","/ˈbɪzi/","adj.","忙的","I am busy today.","我今天很忙。"],
+["easy","/ˈiːzi/","adj.","容易的","This question is easy.","这个问题很简单。"],
+["difficult","/ˈdɪfɪkəlt/","adj.","困难的","English is not so difficult.","英语没那么难。"],
+["important","/ɪmˈpɔːrtnt/","adj.","重要的","Sleep is important.","睡眠很重要。"],
+["understand","/ˌʌndərˈstænd/","v.","理解；懂","I understand now.","我现在懂了。"]]],
+];
+const LIFE_WORDS = LIFE_WORD_GROUPS.flatMap(([category, rows]) => rows.map(
+  ([word, phonetic, pos, meaning, example, exampleZh]) => ({
+    id: `life-${word}`, word, phonetic, pos, meaning, example, exampleZh,
+    source: "life", category,
+    categoryLabel: (LIFE_CATEGORIES.find(([id]) => id === category) || [])[1] || category,
+  })));
+const CET_WORD_IDS = new Set(CET_WORDS.map((w) => w.id));
+const ALL_EN_WORDS = [...LIFE_WORDS, ...CET_WORDS];
+
 
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function speak(text, speechLang) {
+function speak(text, speechLang, rate) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = speechLang;
-  u.rate = 0.85;
+  u.rate = rate || 0.85;
   const voice = window.speechSynthesis.getVoices()
     .find((v) => v.lang.toLowerCase().startsWith(speechLang.slice(0, 2)));
   if (voice) u.voice = voice;
@@ -453,6 +626,12 @@ function freshState() {
     activeTestId: null,
     test: null,
     review: null,
+    lifeFilter: "all",
+    lifeSearch: "",
+    lifeLimit: 24,
+    dictSource: "life",
+    dictCategory: "",
+    dictation: null,
     writing: { mode: "writing", taskIdx: 0, text: "", revealed: false, checks: new Set(), savedMsg: "" },
   };
 }
@@ -479,7 +658,7 @@ function cetDerived() {
   const phase = CET_PHASES[monthIndex - 1];
   const dueWords = [...S.cetWords.entries()]
     .filter(([, w]) => effectiveDue(w.dueDate, pauseStart, pauseEnd) <= today)
-    .map(([id, w]) => ({ state: w, word: CET_WORDS.find((x) => x.id === id) }))
+    .map(([id, w]) => ({ state: w, word: ALL_EN_WORDS.find((x) => x.id === id) }))
     .filter((d) => d.word);
   const dueWrong = [...S.wrongItems.values()]
     .filter((w) => !w.resolved && effectiveDue(w.dueDate, pauseStart, pauseEnd) <= today);
@@ -505,7 +684,7 @@ function avgPercent(tests, kinds) {
   return rows.reduce((sum, t) => sum + (t.total > 0 ? (t.score / t.total) * 100 : 0), 0) / rows.length;
 }
 function computeLevel() {
-  const words = [...S.cetWords.values()];
+  const words = [...S.cetWords.entries()].filter(([id]) => CET_WORD_IDS.has(id)).map(([, w]) => w);
   const learned = words.length;
   const mastering = words.filter((w) => w.stage >= 1 && w.stage < 3).length;
   const mastered = words.filter((w) => w.stage >= 3).length;
@@ -678,13 +857,14 @@ function renderDashboard(d) {
 /* ---------- 四级：今日任务 + 今日新词 ---------- */
 function todayTasks(d) {
   if (d.mode === "light") return [
-    { id: "words", label: `新词 ${d.dailyCount} 个`, hint: "看今日单词，认识点「认识」，不熟点「还不熟」，它会自动进复习队列" },
+    { id: "life", label: "生活基础词 + 听写 8 个", hint: "先补吃喝、宿舍、出行这些日常词：听发音，把拼写打出来，写错自动滚动复习" },
+    { id: "words", label: `四级新词 ${d.dailyCount} 个`, hint: "看今日单词，认识点「认识」，不熟点「还不熟」，它会自动进复习队列" },
     { id: "review", label: d.dueTotal > 0 ? `复习到期内容（先做 ${Math.min(d.dueTotal, 10)} 个就好）` : "复习到期内容（今天没有到期的，跳过）", hint: "滚动复习防遗忘，答错会很快再出现" },
-    { id: "listen", label: "听 1 段听力或跟读 5 句", hint: "去测试区播放听力，或点单词喇叭跟读" },
   ];
   return [
-    { id: "words", label: `新词 ${d.dailyCount} 个`, hint: "今日单词逐个过，例句也要读出声" },
-    { id: "review", label: d.dueTotal > 0 ? `复习全部到期内容（${d.dueTotal} 项）` : "复习到期内容（今天没有到期的）", hint: "单词 + 错题滚动复习" },
+    { id: "life", label: "生活基础词听写 10 个", hint: "我读你写，拼错的自动进滚动复习并在本轮稍后再出现" },
+    { id: "words", label: `四级新词 ${d.dailyCount} 个`, hint: "今日单词逐个过，例句也要读出声" },
+    { id: "review", label: d.dueTotal > 0 ? `复习全部到期内容（${d.dueTotal} 项）` : "复习到期内容（今天没有到期的）", hint: "生活词 + 四级词 + 错题滚动复习" },
     { id: "listen", label: "听力模拟 1 组", hint: "先听后选，答完看原文对照" },
     { id: "reading", label: "阅读 1 篇（选词/匹配/仔细阅读任选）", hint: "划关键词，回原文定位" },
     d.learningDay % 2 === 0
@@ -719,6 +899,8 @@ function renderCetToday(d, streak, checkedToday) {
         }).join("")}
       </div>
       <div class="task-actions">
+        <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="life-words">去学生活单词</button>
+        <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="dict-start" data-source="life">开始听写</button>
         <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="cet-words">去学今日单词</button>
         <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="cet-review">去复习（${d.dueTotal} 项）</button>
         <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="cet-tests">去做测试</button>
@@ -732,6 +914,9 @@ function renderCetWords(d) {
   return `<section id="cet-words">
     ${sectionHead(`今日新词（${d.dailyCount} 个）`,
       `从内置 ${CET_WORDS.length} 个四级高频词中按计划滚动推送（目标词汇量约 ${CET_VOCAB_TARGET}）。点「看释义」再判断认识与否，诚实一点，复习安排才准。`)}
+    <div class="action-row">
+      <button type="button" class="btn btn-blue" data-act="dict-start" data-source="today">听写今日新词（我读你写）</button>
+    </div>
     <div class="grid2">
       ${d.dailyWords.map((word) => {
         const st = S.cetWords.get(word.id);
@@ -760,20 +945,292 @@ function renderCetWords(d) {
   </section>`;
 }
 
+
+/* ---------- 生活基础单词 ---------- */
+function visibleLifeWords() {
+  const q = S.lifeSearch.trim().toLowerCase();
+  return LIFE_WORDS.filter((w) =>
+    (S.lifeFilter === "all" || w.category === S.lifeFilter) &&
+    (!q || w.word.includes(q) || w.meaning.includes(S.lifeSearch.trim())));
+}
+function lifeListHtml(d) {
+  const list = visibleLifeWords();
+  if (!list.length) return `<p class="empty">没有符合条件的生活单词，换个分类或搜索词试试。</p>`;
+  const cards = list.slice(0, S.lifeLimit).map((word) => {
+    const st = S.cetWords.get(word.id);
+    const status = st
+      ? (st.stage >= 3 ? `熟练 · 下次复习 ${formatKey(effectiveDue(st.dueDate, d.pauseStart, d.pauseEnd))}`
+        : st.stage >= 1 ? `掌握中 · 下次复习 ${formatKey(effectiveDue(st.dueDate, d.pauseStart, d.pauseEnd))}`
+        : "刚学/写错过 · 今天可复习")
+      : "未学";
+    return `<article class="vocab-card">
+      <div class="row-start">
+        <div><p class="word">${esc(word.word)} <span class="mono">${esc(word.phonetic)} ${esc(word.pos)}</span></p>
+        <p class="meaning">${esc(word.meaning)}</p></div>
+        ${speakBtn(word.word, "en-US", `朗读单词 ${word.word}`)}
+      </div>
+      <p class="example">${esc(word.example)}</p>
+      <p class="example-zh">${esc(word.exampleZh)}</p>
+      <div class="foot">
+        <span class="pill" style="--c:#2563eb">${esc(word.categoryLabel)}</span>
+        <span class="status-chip">${esc(status)}</span>
+        <button type="button" class="mini-btn mini-soft" data-act="know-word" data-id="${esc(word.id)}" data-know="1">认识</button>
+        <button type="button" class="mini-btn mini-alt" data-act="know-word" data-id="${esc(word.id)}" data-know="0">还不熟</button>
+      </div>
+    </article>`;
+  }).join("");
+  const more = list.length > S.lifeLimit
+    ? `<button type="button" class="load-more" data-act="life-more">再显示 24 个（还剩 ${list.length - S.lifeLimit} 个）</button>` : "";
+  return `<div class="grid2">${cards}</div>${more}`;
+}
+function renderLifeWords(d) {
+  const learned = LIFE_WORDS.filter((w) => S.cetWords.has(w.id)).length;
+  const mastered = LIFE_WORDS.filter((w) => (S.cetWords.get(w.id) || {}).stage >= 3).length;
+  const dueLife = d.dueWords.filter((x) => x.word.source === "life").length;
+  const list = visibleLifeWords();
+  const filterLabel = S.lifeFilter === "all" ? "随机听写生活词"
+    : `听写「${(LIFE_CATEGORIES.find(([id]) => id === S.lifeFilter) || [])[1]}」`;
+  return `<section id="life-words" style="--c:#2563eb">
+    ${sectionHead("生活基础单词 · 先补日常",
+      `共 ${LIFE_WORDS.length} 个最常用的生活词，分吃喝、宿舍、出行、购物、校园、健康、时间天气、常用动作 8 类。先把这些认熟、会拼，再看四级词就不那么吃力了。点喇叭听发音，认识/不熟都会进滚动复习。`)}
+    <div class="life-stats">
+      <div class="life-stat"><p class="v">${learned} / ${LIFE_WORDS.length}</p><p class="k">已学的生活词</p></div>
+      <div class="life-stat"><p class="v">${mastered}</p><p class="k">已熟练（复习间隔拉长）</p></div>
+      <div class="life-stat"><p class="v">${dueLife}</p><p class="k">今天到期的生活词复习</p></div>
+    </div>
+    <div class="action-row">
+      <button type="button" class="btn btn-blue" data-act="dict-start" data-source="life"
+        data-category="${S.lifeFilter === "all" ? "" : esc(S.lifeFilter)}">${filterLabel}（10 个）</button>
+      <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="cet-review">去滚动复习（${d.dueTotal} 项）</button>
+    </div>
+    <div class="vocab-tools">
+      <label class="sr-only" for="life-search">搜索生活单词或中文释义</label>
+      <input id="life-search" type="search" value="${esc(S.lifeSearch)}" placeholder="搜索生活单词或中文，如 water / 水">
+    </div>
+    <div class="filter-row" role="group" aria-label="按生活场景筛选">
+      ${[["all", `全部 ${LIFE_WORDS.length}`], ...LIFE_CATEGORIES.map(([id, label]) =>
+        [id, `${label} ${LIFE_WORDS.filter((w) => w.category === id).length}`])].map(([v, label]) =>
+        `<button type="button" aria-pressed="${S.lifeFilter === v}" data-act="life-filter" data-filter="${v}"
+          class="filter-btn${S.lifeFilter === v ? " active" : ""}" style="--c:#2563eb">${label}</button>`).join("")}
+    </div>
+    <p class="dim" style="margin-bottom:.5rem;font-size:1rem">共 <span id="life-count">${list.length}</span> 个词</p>
+    <div id="life-list">${lifeListHtml(d)}</div>
+  </section>`;
+}
+
+/* ---------- 听写：我读你写 ---------- */
+function normalizeAnswer(text) {
+  return String(text || "").trim().toLowerCase().replace(/[’]/g, "'").replace(/[\s\-]/g, "");
+}
+function dictationPool(source, category) {
+  const d = cetDerived();
+  const priority = (w) => {
+    const st = S.cetWords.get(w.id);
+    if (st && effectiveDue(st.dueDate, d.pauseStart, d.pauseEnd) <= d.today) return 0;
+    if (st && st.stage < 3) return 1;
+    if (!st) return 2;
+    return 3;
+  };
+  const lifePool = shuffle(LIFE_WORDS.filter((w) => !category || w.category === category))
+    .sort((a, b) => priority(a) - priority(b));
+  let pool = [];
+  if (source === "today") pool = shuffle(d.dailyWords);
+  else if (source === "review") pool = shuffle(d.dueWords.map((x) => x.word));
+  else if (source === "mixed") {
+    const cetPool = shuffle([...d.dueWords.map((x) => x.word).filter((w) => w.source !== "life"), ...d.dailyWords]);
+    pool = shuffle([...lifePool.slice(0, 5), ...cetPool.slice(0, 5)]);
+  } else pool = lifePool;
+  const seen = new Set();
+  return pool.filter((w) => !seen.has(w.id) && seen.add(w.id)).slice(0, 10);
+}
+function startDictation(source, category) {
+  const pool = dictationPool(source, category || "");
+  S.dictSource = source;
+  S.dictCategory = category || "";
+  if (!pool.length) {
+    S.dictation = null;
+    S.notice = source === "review"
+      ? "现在没有到期的单词可听写，先学生活词或今日新词，写错/不熟的会自动进复习队列。"
+      : "这一组暂时没有可听写的单词，换一组试试。";
+    render();
+    scrollToId("dictation");
+    return;
+  }
+  S.notice = "";
+  S.dictation = {
+    source, category: category || "",
+    queue: pool.map((word) => ({ word, isRepeat: false, repeatCount: 0, firstCorrect: null })),
+    idx: 0, input: "", hint: false, checked: null, message: "",
+    firstCorrectCount: 0, attempts: 0, uniqueTotal: pool.length,
+  };
+  render();
+  scrollToId("dictation");
+  speakEn(pool[0].word);
+  focusDictationInput();
+}
+function focusDictationInput() {
+  const el = document.getElementById("dictation-input");
+  if (el) el.focus({ preventScroll: true });
+}
+function checkDictation(skipped) {
+  const dt = S.dictation;
+  if (!dt || dt.checked || dt.idx >= dt.queue.length) return;
+  const item = dt.queue[dt.idx];
+  const answer = dt.input.trim();
+  if (!skipped && !answer) {
+    dt.message = "先把听到的拼写写下来，实在不会可以点「不会，看答案」。";
+    render();
+    focusDictationInput();
+    return;
+  }
+  const correct = !skipped && normalizeAnswer(answer) === normalizeAnswer(item.word.word);
+  dt.attempts++;
+  dt.message = "";
+  if (!item.isRepeat && item.firstCorrect === null) {
+    item.firstCorrect = correct;
+    if (correct) dt.firstCorrectCount++;
+  }
+  let requeued = false;
+  if (correct) {
+    if (item.isRepeat) {
+      const prev = S.cetWords.get(item.word.id) || { correct: 0, wrong: 0 };
+      S.cetWords.set(item.word.id, {
+        stage: 1, dueDate: addDaysKey(todayKey(), SRS_INTERVALS[1]),
+        correct: prev.correct + 1, wrong: prev.wrong,
+      });
+    } else {
+      markDailyWord(item.word, true);
+    }
+  } else {
+    markDailyWord(item.word, false);
+    if (item.repeatCount < 2) {
+      const insertAt = Math.min(dt.queue.length, dt.idx + 4);
+      dt.queue.splice(insertAt, 0, {
+        word: item.word, isRepeat: true, repeatCount: item.repeatCount + 1, firstCorrect: false,
+      });
+      requeued = true;
+    }
+  }
+  dt.checked = { correct, answer, skipped: !!skipped, requeued };
+  render();
+  const next = document.querySelector('[data-fid="dict-next"]');
+  if (next) next.focus({ preventScroll: true });
+}
+function renderDictation(d) {
+  const head = sectionHead("听写练习 · 我读你写",
+    "点播放听发音，把单词拼写打出来。可以重听、慢速听、看提示；写错的自动进滚动复习，还会在本轮稍后再出现一次，直到拼对。");
+  const dt = S.dictation;
+  if (!dt) {
+    const dueCount = d.dueWords.length;
+    const sources = [
+      ["life", S.dictCategory ? `生活词 · ${(LIFE_CATEGORIES.find(([id]) => id === S.dictCategory) || [])[1] || ""}` : `生活基础词（${LIFE_WORDS.length} 个）`],
+      ["today", `今日四级新词（${d.dailyCount} 个）`],
+      ["review", `到期复习词（${dueCount} 个）`],
+      ["mixed", "混合（生活词 + 四级词）"],
+    ];
+    return `<section id="dictation" style="--c:#2563eb">${head}
+      <div class="card">
+        <p style="font-size:1.125rem;line-height:1.65">选一组开始，每轮最多 10 个。建议先从<strong>生活基础词</strong>开始：到期和不熟的会优先出现，拼对间隔变长，拼错当天就会再复习。</p>
+        <div class="dict-source" role="group" aria-label="选择听写范围">
+          ${sources.map(([v, label]) => `<button type="button" aria-pressed="${S.dictSource === v}"
+            data-act="dict-source" data-source="${v}"
+            class="filter-btn${S.dictSource === v ? " active" : ""}" style="--c:#2563eb">${label}</button>`).join("")}
+        </div>
+        <button type="button" class="btn btn-blue" data-act="dict-start" data-source="${esc(S.dictSource)}"
+          data-category="${S.dictSource === "life" ? esc(S.dictCategory) : ""}"
+          ${S.dictSource === "review" && dueCount === 0 ? "disabled" : ""}>开始听写</button>
+        ${S.dictSource === "review" && dueCount === 0
+          ? `<p class="dim" style="margin-top:.5rem;font-size:1rem">现在没有到期的复习词。先听写生活词，写错的就会进入复习队列。</p>` : ""}
+      </div>
+    </section>`;
+  }
+  if (dt.idx >= dt.queue.length) {
+    const wrongWords = dt.queue.filter((x) => !x.isRepeat && x.firstCorrect === false).map((x) => x.word);
+    return `<section id="dictation" style="--c:#2563eb">${head}
+      <div class="card center" style="padding:1.5rem">
+        <p class="dim" style="font-size:1.125rem">这一轮听写完成</p>
+        <p class="score-big" style="color:#2563eb">${dt.firstCorrectCount} <span class="of">/ ${dt.uniqueTotal}</span></p>
+        <p style="margin-top:.5rem;font-size:1.125rem;line-height:1.65">第一次就拼对 ${dt.firstCorrectCount} 个，一共写了 ${dt.attempts} 次。${
+          wrongWords.length ? "下面这些第一次没拼对，已经排进滚动复习，会再回来找你。" : "全部一次拼对，太稳了！"}</p>
+        ${wrongWords.length ? `<div class="wrong-chips">${wrongWords.map((w) =>
+          `<span class="wrong-chip">${esc(w.word)} · ${esc(w.meaning)} ${speakBtn(w.word, "en-US", `朗读单词 ${w.word}`)}</span>`).join("")}</div>` : ""}
+        <div class="task-actions" style="justify-content:center">
+          <button type="button" class="btn btn-blue" data-act="dict-start" data-source="${esc(dt.source)}" data-category="${esc(dt.category)}">再来一轮</button>
+          <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="scroll" data-to="cet-review">去滚动复习（${d.dueTotal} 项）</button>
+          <button type="button" class="btn btn-alt" data-act="dict-exit">换一组</button>
+        </div>
+      </div>
+    </section>`;
+  }
+  const item = dt.queue[dt.idx];
+  const word = item.word;
+  const hasSpeech = "speechSynthesis" in window;
+  const checked = dt.checked;
+  return `<section id="dictation" style="--c:#2563eb">${head}
+    <div class="card">
+      <div class="quiz-meta">
+        <span>听写第 ${dt.idx + 1} / ${dt.queue.length} 个${item.isRepeat ? " · 刚才写错，再试一次" : ""} · ${word.source === "life" ? esc(word.categoryLabel) : "四级词"}</span>
+        <span>第一次拼对 ${dt.firstCorrectCount} 个</span>
+      </div>
+      <div class="bar" style="--c:#2563eb"><i style="width:${((dt.idx + (checked ? 1 : 0)) / dt.queue.length) * 100}%"></i></div>
+      <div class="dict-stage">
+        <button type="button" class="dict-play" data-act="dict-speak" data-rate="0.85"
+          aria-label="播放要听写的单词">${SPEAKER}<span>播放单词</span></button>
+        <div class="dict-tools">
+          <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="dict-speak" data-rate="0.85">再听一遍</button>
+          <button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="dict-speak" data-rate="0.55">慢速听</button>
+          <button type="button" class="btn btn-alt" data-act="dict-hint" aria-expanded="${dt.hint}">${dt.hint ? "收起提示" : "给个提示"}</button>
+        </div>
+        ${!hasSpeech ? `<p class="dict-hint">这个浏览器没有语音朗读，先看提示拼写：${esc(word.phonetic)} · ${esc(word.meaning)}</p>` : ""}
+        ${dt.hint ? `<p class="dict-hint">提示：意思是「${esc(word.meaning)}」，首字母 <strong>${esc(word.word[0])}</strong>，一共 ${word.word.length} 个字母。</p>` : ""}
+        ${dt.message ? `<p role="status" class="dict-hint">${esc(dt.message)}</p>` : ""}
+      </div>
+      <label class="sr-only" for="dictation-input">输入你听到的单词拼写</label>
+      <div class="dict-input-row">
+        <input id="dictation-input" data-fid="dictation-input" type="text" value="${esc(dt.input)}"
+          placeholder="把听到的单词拼出来" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+          ${checked ? "disabled" : ""}>
+        ${checked
+          ? `<button type="button" class="btn btn-blue" data-act="dict-next" data-fid="dict-next">${dt.idx === dt.queue.length - 1 ? "看结果" : "下一个（自动播放）"}</button>`
+          : `<button type="button" class="btn btn-blue" data-act="dict-check">检查拼写</button>
+             <button type="button" class="btn btn-alt" data-act="dict-skip">不会，看答案</button>`}
+      </div>
+      ${checked ? `<div class="dict-feedback ${checked.correct ? "good" : "bad"}" role="status">
+        <p style="font-size:1.125rem;font-weight:800;color:${checked.correct ? "var(--good)" : "var(--bad)"}">${
+          checked.correct ? (item.isRepeat ? "这次拼对啦，明天还会再复习一次。" : "拼对啦，下次复习间隔会变长。")
+            : checked.skipped ? "没关系，先记住它，稍后还会再出现。"
+            : `还差一点，你写的是「${esc(checked.answer)}」。${checked.requeued ? "它已经进滚动复习，本轮稍后会再出现一次。" : "它已经进滚动复习。"}`}</p>
+        <div class="row-start" style="margin-top:.5rem">
+          <div><p class="answer-word">${esc(word.word)}</p>
+          <p class="dim mono">${esc(word.phonetic)} · ${esc(word.pos)} · ${esc(word.meaning)}</p></div>
+          ${speakBtn(word.example, "en-US", `朗读例句 ${word.example}`)}
+        </div>
+        <p style="margin-top:.5rem;font-size:1.125rem">${esc(word.example)}</p>
+        <p class="dim">${esc(word.exampleZh)}</p>
+      </div>` : ""}
+      <div><button type="button" class="link-btn" data-act="dict-exit">结束本轮听写</button></div>
+    </div>
+  </section>`;
+}
+
 /* ---------- 四级：滚动复习 ---------- */
 function renderReview(d) {
   const head = sectionHead("滚动复习 · 防遗忘",
-    "学过的单词和做错的题都会进队列，按当天、1、3、7、15、30 天间隔滚动出现。答对间隔变长，答错重置并很快再出现。");
+    "生活词、四级词、听写写错的词和做错的题都会进同一队列，按当天、1、3、7、15、30 天间隔滚动出现。答对间隔变长，答错重置并很快再出现。");
   let body = "";
   if (d.isPaused) {
     body = `<div class="card"><p style="font-size:1.125rem">暂停中，复习队列已经自动顺延，不会堆积逾期。回来再慢慢滚，完全来得及。</p></div>`;
   } else if (!S.review) {
     const totalDue = d.dueWords.length + d.dueWrong.length;
     body = totalDue === 0
-      ? `<div class="card"><p style="font-size:1.125rem;line-height:1.65">今天没有到期的复习内容。学几个新词，或者做一次测试，错题和单词会自动进入复习队列，按 1、3、7、15、30 天滚动出现。</p></div>`
+      ? `<div class="card"><p style="font-size:1.125rem;line-height:1.65">今天没有到期的复习内容。学生活词、听写一轮或做一次测试，不熟和写错的会自动进入复习队列，按 1、3、7、15、30 天滚动出现。</p>
+        <button type="button" class="btn btn-blue mt" data-act="dict-start" data-source="life">听写生活词</button></div>`
       : `<div class="card">
           <p style="font-size:1.125rem;line-height:1.65">今日可复习 <strong style="font-size:1.5rem;color:#2563eb">${totalDue}</strong> 项（单词 ${d.dueWords.length} · 错题 ${d.dueWrong.length}）。不用一次做完，先做几个也算数；答对间隔变长，答错会很快再出现。</p>
-          <button type="button" class="btn btn-blue mt" data-act="review-start">开始复习（${totalDue} 项）</button>
+          <div class="task-actions">
+            <button type="button" class="btn btn-blue" data-act="review-start">开始复习（${totalDue} 项）</button>
+            ${d.dueWords.length ? `<button type="button" class="btn btn-soft" style="--c:#2563eb" data-act="dict-start" data-source="review">用听写复习到期单词（${d.dueWords.length} 个）</button>` : ""}
+          </div>
         </div>`;
   } else if (S.review.idx >= S.review.queue.length) {
     body = `<div class="card center" style="padding:1.5rem">
@@ -793,12 +1250,13 @@ function renderReview(d) {
       : current.item.explanation;
     const options = isWord
       ? seededShuffle([current.word.meaning, ...[7, 31, 57].map((off) => {
-          const i = CET_WORDS.findIndex((w) => w.id === current.word.id);
-          return CET_WORDS[(i + off) % CET_WORDS.length].meaning;
+          const pool = current.word.source === "life" ? LIFE_WORDS : CET_WORDS;
+          const i = pool.findIndex((w) => w.id === current.word.id);
+          return pool[(i + off) % pool.length].meaning;
         })], current.word.id + String(r.idx))
       : seededShuffle(current.item.options, current.item.itemId + String(r.idx));
     body = `<div class="card">
-      <div class="quiz-meta"><span>复习第 ${r.idx + 1} / ${r.queue.length} 项 · ${isWord ? "单词" : "错题"}</span><span>已答对 ${r.correctCount}</span></div>
+      <div class="quiz-meta"><span>复习第 ${r.idx + 1} / ${r.queue.length} 项 · ${isWord ? (current.word.source === "life" ? `生活单词 · ${esc(current.word.categoryLabel)}` : "四级单词") : "错题"}</span><span>已答对 ${r.correctCount}</span></div>
       <div class="bar" style="--c:#2563eb"><i style="width:${((r.idx + (r.selected ? 1 : 0)) / r.queue.length) * 100}%"></i></div>
       <div class="quiz-prompt" style="align-items:flex-start">
         <p class="${isWord ? "p" : "p-long"}">${esc(prompt)}</p>
@@ -1357,16 +1815,18 @@ function render() {
   const streak = computeStreak([...S.checkins]);
   const checkedToday = S.checkins.has(todayKey());
   const navItems = S.langId === "en"
-    ? [["cet-dashboard", "四级总览"], ["cet-today", "今日任务"], ["cet-words", "今日新词"],
-       ["cet-review", "滚动复习"], ["cet-tests", "测试中心"], ["cet-vocab", "四级词库"],
+    ? [["cet-dashboard", "四级总览"], ["cet-today", "今日任务"], ["life-words", "生活单词"],
+       ["dictation", "听写"], ["cet-words", "今日新词"], ["cet-review", "滚动复习"],
+       ["cet-tests", "测试中心"], ["cet-vocab", "四级词库"],
        ["cet-grammar", "语法清单"], ["cet-plan", "8个月计划"], ["today", "今日学习"],
        ["words", "基础单词卡"], ["progress", "我的进度"]]
     : [["today", "今日学习"], ["alphabet", "字母发音"], ["words", "单词卡片"],
        ["phrases", "句型语法"], ["quiz", "小测验"], ["roadmap", "路线图"], ["progress", "我的进度"]];
   const d = S.langId === "en" ? cetDerived() : null;
   const cetHtml = d
-    ? renderDashboard(d) + renderCetToday(d, streak, checkedToday) + renderCetWords(d) +
-      renderReview(d) + renderCetTests() + renderCetVocab(d) + renderCetGrammar() + renderCetPlan(d)
+    ? renderDashboard(d) + renderCetToday(d, streak, checkedToday) + renderLifeWords(d) +
+      renderDictation(d) + renderCetWords(d) + renderReview(d) + renderCetTests() +
+      renderCetVocab(d) + renderCetGrammar() + renderCetPlan(d)
     : "";
   const scrollY = window.scrollY;
   const active = document.activeElement;
@@ -1579,11 +2039,70 @@ document.addEventListener("click", (e) => {
       render();
       return;
     case "know-word": {
-      const word = CET_WORDS.find((w) => w.id === btn.dataset.id);
+      const word = ALL_EN_WORDS.find((w) => w.id === btn.dataset.id);
       if (word) markDailyWord(word, btn.dataset.know === "1");
       render();
       return;
     }
+    case "life-filter":
+      S.lifeFilter = btn.dataset.filter;
+      S.lifeLimit = 24;
+      render();
+      return;
+    case "life-more":
+      S.lifeLimit += 24;
+      render();
+      return;
+    case "dict-source":
+      S.dictSource = btn.dataset.source;
+      if (S.dictSource !== "life") S.dictCategory = "";
+      render();
+      return;
+    case "dict-start":
+      startDictation(btn.dataset.source || "life", btn.dataset.category || "");
+      return;
+    case "dict-speak": {
+      const dt = S.dictation;
+      if (dt && dt.queue[dt.idx]) speak(dt.queue[dt.idx].word.word, "en-US", Number(btn.dataset.rate) || 0.85);
+      focusDictationInput();
+      return;
+    }
+    case "dict-hint":
+      if (S.dictation) {
+        S.dictation.hint = !S.dictation.hint;
+        render();
+        focusDictationInput();
+      }
+      return;
+    case "dict-check":
+      checkDictation(false);
+      return;
+    case "dict-skip":
+      checkDictation(true);
+      return;
+    case "dict-next": {
+      const dt = S.dictation;
+      if (!dt) return;
+      dt.idx++;
+      dt.input = "";
+      dt.hint = false;
+      dt.checked = null;
+      dt.message = "";
+      render();
+      if (dt.idx < dt.queue.length) {
+        speakEn(dt.queue[dt.idx].word.word);
+        focusDictationInput();
+      } else {
+        scrollToId("dictation");
+      }
+      return;
+    }
+    case "dict-exit":
+      S.dictation = null;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      render();
+      scrollToId("dictation");
+      return;
     case "review-start": {
       const d = cetDerived();
       const items = [
@@ -1759,7 +2278,20 @@ document.addEventListener("change", (e) => {
 });
 
 document.addEventListener("input", (e) => {
-  if (e.target.id === "cet-vocab-search") {
+  if (e.target.id === "life-search") {
+    S.lifeSearch = e.target.value;
+    S.lifeLimit = 24;
+    const d = cetDerived();
+    const listEl = document.getElementById("life-list");
+    const countEl = document.getElementById("life-count");
+    if (listEl) listEl.innerHTML = lifeListHtml(d);
+    if (countEl) countEl.textContent = String(visibleLifeWords().length);
+  } else if (e.target.id === "dictation-input") {
+    if (S.dictation) {
+      S.dictation.input = e.target.value;
+      S.dictation.message = "";
+    }
+  } else if (e.target.id === "cet-vocab-search") {
     S.vocabSearch = e.target.value;
     S.vocabLimit = 40;
     const d = cetDerived();
@@ -1783,6 +2315,16 @@ document.addEventListener("input", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.id === "dictation-input") {
+    e.preventDefault();
+    if (S.dictation && S.dictation.checked) {
+      const next = document.querySelector('[data-act="dict-next"]');
+      if (next) next.click();
+    } else {
+      checkDictation(false);
+    }
+    return;
+  }
   if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("flip-face")) {
     e.preventDefault();
     const id = e.target.dataset.id;
